@@ -93,7 +93,7 @@ describe("sidebar pointer lifecycle", () => {
     },
     pagehide: () => window.dispatchEvent(new Event("pagehide")),
     resize: () => window.dispatchEvent(new Event("resize")),
-    escape: () => document.dispatchEvent(Object.assign(new Event("keydown"), { code: "Escape" })),
+    escape: () => document.dispatchEvent(Object.assign(new Event("keydown"), { key: "Escape" })),
     pointercancel: () => document.dispatchEvent(pointer("pointercancel")),
     "missed release": () =>
       document.dispatchEvent(pointer("pointermove", { buttons: 0, clientY: 100 })),

@@ -583,6 +583,15 @@ it.layer(TestLayer, { excludeTestServices: true })("WorkspaceEntries", (it) => {
 
         const partial = yield* searchWorkspaceEntries({ cwd, query: "src/fo", limit: 25 });
         expect(partial.entries.map((entry) => entry.path)).not.toContain(".worktrees/x/src/foo.py");
+
+        // The composer sends `@./src/foo.py` as written; the index already drops the `./`.
+        const dotted = yield* searchWorkspaceEntries({
+          cwd,
+          query: "./src/foo.py",
+          limit: 25,
+          kind: "file",
+        });
+        expect(dotted.entries).toEqual([{ path: ".worktrees/x/src/foo.py", kind: "file" }]);
       }),
     );
   });

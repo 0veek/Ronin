@@ -1,5 +1,5 @@
 import * as Schema from "effect/Schema";
-import { NonNegativeInt, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import { NonBlankString, NonNegativeInt, TrimmedNonEmptyString } from "./baseSchemas.ts";
 
 const FILESYSTEM_PATH_MAX_LENGTH = 512;
 
@@ -41,7 +41,7 @@ export const FilesystemBrowseEntry = Schema.Struct({
 export type FilesystemBrowseEntry = typeof FilesystemBrowseEntry.Type;
 
 export const FilesystemBrowseResult = Schema.Struct({
-  parentPath: TrimmedNonEmptyString,
+  parentPath: NonBlankString,
   entries: Schema.Array(FilesystemBrowseEntry),
 });
 export type FilesystemBrowseResult = typeof FilesystemBrowseResult.Type;
@@ -64,7 +64,7 @@ export class FilesystemBrowseError extends Schema.TaggedErrorClass<FilesystemBro
     partialPath: Schema.optional(TrimmedNonEmptyString),
     cwd: Schema.optional(TrimmedNonEmptyString),
     failure: Schema.optional(FilesystemBrowseFailure),
-    parentPath: Schema.optional(TrimmedNonEmptyString),
+    parentPath: Schema.optional(NonBlankString),
     platform: Schema.optional(TrimmedNonEmptyString),
     message: TrimmedNonEmptyString,
     cause: Schema.optional(Schema.Defect()),

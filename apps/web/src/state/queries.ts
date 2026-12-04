@@ -202,6 +202,21 @@ export function usePaginatedBranches(target: VcsRefTarget) {
           totalCount: Math.max(...values.map((value) => value.totalCount)),
         };
   const failed = results.find((result) => result._tag === "Failure");
+  const isPending = results.some((result) => result.waiting);
+  // A new search keeps showing the last refs from the same checkout until its first page arrives.
+  const sourceKey = targetKey === null ? null : JSON.stringify([target.environmentId, target.cwd]);
+  const [settled, setSettled] = useState<{
+    readonly sourceKey: string;
+    readonly results: typeof results;
+    readonly data: VcsListRefsResult;
+  } | null>(null);
+  if (data !== null && sourceKey !== null && settled?.results !== results) {
+    setSettled({ sourceKey, results, data });
+  }
+  const shownData =
+    data === null && isPending && failed === undefined && settled?.sourceKey === sourceKey
+      ? settled.data
+      : data;
   const isFetchingNextPage = isPaginatedBranchesNextPagePending(results);
   const error =
     failed?._tag === "Failure"
@@ -233,10 +248,10 @@ export function usePaginatedBranches(target: VcsRefTarget) {
   }, [data?.nextCursor, targetKey]);
 
   return {
-    data,
-    refs: data?.refs ?? EMPTY_REFS,
+    data: shownData,
+    refs: shownData?.refs ?? EMPTY_REFS,
     error,
-    isPending: results.some((result) => result.waiting),
+    isPending,
     isFetchingNextPage,
     refresh,
     loadNext,

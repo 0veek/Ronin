@@ -116,6 +116,7 @@ function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveP
       footerActionLabel="Open file"
       inputProps={{ placeholder: "Search files…" }}
       mode="none"
+      items={items.map((item) => item.value)}
       onItemHighlighted={(value) => {
         setHighlightedItemValue(typeof value === "string" ? value : null);
       }}

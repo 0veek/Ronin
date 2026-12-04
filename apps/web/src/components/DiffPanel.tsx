@@ -923,6 +923,7 @@ export default function DiffPanel({
                 if (!value) return;
                 selectBranchBaseRef(value === AUTOMATIC_BASE_REF ? null : value);
               }}
+              autoHighlight
             >
               <ComboboxTrigger
                 className="inline-flex min-w-0 max-w-48 items-center gap-1 overflow-hidden rounded-md px-1.5 py-1 outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"

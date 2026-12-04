@@ -82,6 +82,14 @@ it.effect("keeps preview tags in their own series", () =>
   }),
 );
 
+it.effect("orders nonnumeric prerelease identifiers lexically by ASCII value", () =>
+  Effect.gen(function* () {
+    const previous = yield* resolvePreviousReleaseTag("stable", "v1.0.0", ["v1.0.0-B", "v1.0.0-a"]);
+
+    assert.equal(previous, "v1.0.0-a");
+  }),
+);
+
 it.effect("reports the invalid tag with its release channel", () =>
   Effect.gen(function* () {
     const error = yield* resolvePreviousReleaseTag("nightly", "v1.2.0", []).pipe(Effect.flip);

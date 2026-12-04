@@ -289,6 +289,14 @@ it("reports reload failure separately from a successfully saved config", async (
   expect(result.warning).toContain("Config saved");
   expect(await NodeFSP.readFile(hypr.path, "utf8")).toBe(preview.after);
 });
+it("ignores slash-dashed Niri include paths and checks the active one", async () => {
+  await NodeFSP.appendFile(path, 'include /-"old.kdl" "actual.kdl"\n');
+  const actual = NodePath.join(directory, "actual.kdl");
+  await NodeFSP.writeFile(actual, "layout { gaps 12; }\n");
+  expect((await setup.preview(target(), install)).after).toContain("Ctrl+Shift+2");
+  await NodeFSP.writeFile(actual, "binds { Shift+Ctrl+2 { quit; } }");
+  await expect(setup.preview(target(), install)).rejects.toThrow("already used");
+});
 it("does not edit Omarchy's shipped defaults", async () => {
   const defaults = NodePath.join(directory, "omarchy", "default", "hypr");
   await NodeFSP.mkdir(defaults, { recursive: true });

@@ -20,6 +20,8 @@ const isNonBlank = Schema.makeFilter((value: string) => value.trim().length > 0,
   arbitrary: { constraint: { minLength: 1 } },
 });
 export const TrimmedNonEmptyString = TrimmedString.check(isNonBlank);
+/** Rejects blank strings but keeps surrounding whitespace, for values such as exact file paths. */
+export const NonBlankString = Schema.String.check(isNonBlank);
 
 export const NonNegativeInt = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0));
 export const PositiveInt = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));

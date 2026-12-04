@@ -187,6 +187,18 @@ function resolveName(value: Record<string, unknown>): string {
   return "VS Code theme";
 }
 
+const themeNameGraphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+/** Cuts a theme name to the 48-character limit without splitting a visible character. */
+export function truncateThemeName(value: string): string {
+  let end = 0;
+  for (const { index, segment } of themeNameGraphemes.segment(value)) {
+    if (index + segment.length > 48) return value.slice(0, end);
+    end = index + segment.length;
+  }
+  return value;
+}
+
 export function parseVsCodeThemeFile(value: unknown): ThemeDefinition {
   if (!isRecord(value)) throw new Error("Theme files must contain a JSON object.");
   const colors = isRecord(value.colors) ? value.colors : {};

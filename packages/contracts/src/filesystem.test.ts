@@ -1,7 +1,16 @@
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 
-import { FilesystemBrowseError, FilesystemGetMetadataInput } from "./filesystem.ts";
+import {
+  FilesystemBrowseError,
+  FilesystemBrowseResult,
+  FilesystemGetMetadataInput,
+} from "./filesystem.ts";
+
+const encodeBrowseResult = Schema.encodeSync(FilesystemBrowseResult);
+const decodeBrowseResult = Schema.decodeUnknownSync(FilesystemBrowseResult);
+const encodeBrowseError = Schema.encodeSync(FilesystemBrowseError);
+const decodeBrowseError = Schema.decodeUnknownSync(FilesystemBrowseError);
 
 describe("FilesystemGetMetadataInput", () => {
   const decode = Schema.decodeUnknownSync(FilesystemGetMetadataInput);
@@ -10,6 +19,19 @@ describe("FilesystemGetMetadataInput", () => {
     expect(() => decode({ paths: Array.from({ length: 65 }, () => "/file") })).toThrow();
     expect(() => decode({ paths: ["/" + "x".repeat(512)] })).toThrow();
     expect(decode({ paths: Array.from({ length: 64 }, () => "/file") }).paths).toHaveLength(64);
+  });
+});
+
+describe("FilesystemBrowseResult", () => {
+  it("round-trips the exact parent path when it ends in a space", () => {
+    const result = {
+      parentPath: "/tmp/t3-browse/repo ",
+      entries: [{ name: "child", fullPath: "/tmp/t3-browse/repo /child" }],
+    };
+    const encoded = encodeBrowseResult(result);
+
+    expect(encoded).toEqual(result);
+    expect(decodeBrowseResult(encoded)).toEqual(result);
   });
 });
 
@@ -29,9 +51,21 @@ describe("FilesystemBrowseError", () => {
     expect(error.cause).toBe(cause);
   });
 
+  it("round-trips the exact parent path when reading the directory fails", () => {
+    const parentPath = "/tmp/t3-browse/missing ";
+    const error = new FilesystemBrowseError({
+      partialPath: `${parentPath}/`,
+      failure: "read_directory_failed",
+      parentPath,
+    });
+    const encoded = encodeBrowseError(error);
+
+    expect(encoded.parentPath).toBe(parentPath);
+    expect(decodeBrowseError(encoded).parentPath).toBe(parentPath);
+  });
+
   it("decodes legacy message-only errors during rolling upgrades", () => {
-    const decodeError = Schema.decodeUnknownSync(FilesystemBrowseError);
-    const error = decodeError({
+    const error = decodeBrowseError({
       _tag: "FilesystemBrowseError",
       message: "Legacy filesystem browse failure.",
     });

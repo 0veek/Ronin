@@ -14,11 +14,11 @@ commit at or before it has already been judged, and the verdict is recorded here
 
 ## Watermark
 
-|                               |                                                                                                                                        |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Upstream reviewed through** | `19a6e5b57` — `fix(web): clicking outside a citation comment keeps its dictation (#42856)` (2026-11-25); fixes-only pass, see Batch 46 |
-| **Fork merge base**           | `083fa4ab2` — `feat(web): use OKLCH for theme palettes (#6036)`                                                                        |
-| **Ported on**                 | 2026-11-25                                                                                                                             |
+|                               |                                                                                                                                                              |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Upstream reviewed through** | `b1b4a01cf` — `fix(server): device hub error diagnostics keep emoji whole at the 2,000-character limit (#48287)` (2026-12-03); fixes-only pass, see Batch 47 |
+| **Fork merge base**           | `083fa4ab2` — `feat(web): use OKLCH for theme palettes (#6036)`                                                                                              |
+| **Ported on**                 | 2026-12-03                                                                                                                                                   |
 
 > We cherry-pick rather than merge, so `git rev-list --count upstream/main...HEAD` will keep
 > reporting the fork as "behind" even for commits already taken. Trust the watermark, not the count.
@@ -7988,3 +7988,136 @@ All commands used explicit files or changed-package scopes. No repo-wide checks,
 - `vp lint --report-unused-disable-directives` on the **265** changed TS/JS files exited 0, with existing advisory warnings. `vp fmt --check` passed on **267** changed files. `git diff --check` passed.
 - Browser tests (`*.browser.test.tsx`), packaged desktop builds, native provider CLIs and remote/Tailscale clients were not exercised.
 - Ledger audit: **8,840** commits = 1,447 non-fix + 766 mobile-only + 2,277 no shared files + 3,828 deferred non-applying + 53 already in the tree + 223 ported + 246 backed out. Merge base remains `083fa4ab2`. Changes are uncommitted.
+
+## Batch 47 — fixes-only pass through `b1b4a01cf` (2,506 commits)
+
+Reviewed fixed range `19a6e5b57be7b016e037f14ab05ec2c12f0d4853..b1b4a01cf60182878056d54dde68555e754bd965` on **2026-12-03**, from Ronin `HEAD` `1b8df93f60`.
+
+**This was not a full review.** The maintainer again chose the fixes-only pass used for Batch 46 and chose to move the watermark to the snapshot tip. The 1,210 deferred fixes below will **not** appear in the next sync; rerun the rules to revisit them. Every one of the 86 attempted patches was read. Non-applying and bulk-classified commits were not read.
+
+### Classification rules
+
+The Batch 46 rules, against Ronin `1b8df93f60`. Cut paths are `apps/mobile`, `apps/marketing`, `infra/`, `.repos/` and `.github/`.
+
+| Bucket              | Count | Verdict                                                                                       |
+| ------------------- | ----- | --------------------------------------------------------------------------------------------- |
+| Not `fix` or `perf` | 113   | **Skipped, not reviewed.**                                                                    |
+| Only cut paths      | 136   | Skipped: cut surface.                                                                         |
+| Mobile-only scope   | 31    | Skipped: no mobile app.                                                                       |
+| No shared files     | 930   | Skipped: modified files are not in Ronin.                                                     |
+| Does not apply      | 1,210 | **Deferred, not reviewed.** Some may still matter.                                            |
+| Already in the tree | 0     | One commit matched the rule, but by hand it was not really there. It is listed as not ported. |
+| Attempted           | 86    | 63 ported, 23 not ported.                                                                     |
+
+### Ported (63)
+
+Hunks for files Ronin lacks were dropped. "Fuzzy" means it applied with reduced context (`-C1`); the non-test hunks were reviewed in place.
+
+| SHA         | Exact upstream title                                                                                             | Notes                                                                                              |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `831f24088` | fix(server): extensionless empty ZIP files are detected as application/zip (#42899)                              | clean                                                                                              |
+| `cecbe8a89` | fix(shared): new thread titles no longer end with a space before "..." (#43014)                                  | clean                                                                                              |
+| `a03617a31` | fix(shared): inline code with a <placeholder> path segment stays plain code (#43094)                             | fuzzy context                                                                                      |
+| `a8f708de9` | fix(web): pressing Escape in the PR markdown editor keeps the right panel sheet open (#43118)                    | clean                                                                                              |
+| `0085217d1` | fix(server): preserve Unicode at the linked-issue context limit for thread titles (#43166)                       | clean                                                                                              |
+| `8bbdd3366` | fix(shared): proposed plan titles ignore code comments and empty headings (#43319)                               | clean                                                                                              |
+| `063c422ee` | fix(contracts): preserve leading and trailing whitespace in review comment and mention file paths (#43378)       | fuzzy context                                                                                      |
+| `b1cd22b2f` | fix(shared): a leading byte-order mark no longer shifts markdown math ranges (#43453)                            | clean                                                                                              |
+| `d8f315a81` | fix(shared): thread find matches phrases across carriage-return line endings (#43507)                            | fuzzy context                                                                                      |
+| `52a4afe2f` | fix(shared): inline Windows file paths on the project share stay clickable when a name contains a space (#43506) | clean                                                                                              |
+| `d78106d5c` | fix(shared): mixed backtick delimiters no longer hide folder labels on inline file chips (#43537)                | clean                                                                                              |
+| `4fab242f6` | fix(composer): quoted Windows file mentions keep their directory separators (#43637)                             | clean                                                                                              |
+| `5aa81ac84` | fix(shared): render Codex directives in over-indented lists (#43726)                                             | clean                                                                                              |
+| `f08bafe07` | fix(web): image-only stashed prompts no longer show "(empty)" when an image could not be saved (#43751)          | fuzzy context                                                                                      |
+| `0a329e047` | fix(web): preserve continuation indentation in lists with tabs (#43742)                                          | clean                                                                                              |
+| `82149221e` | fix(shared): copying a Codex citation with a pipe in its filename preserves the table row (#43765)               | clean                                                                                              |
+| `3166b9413` | fix(desktop): clear activation renderer on render-process-gone (#43766)                                          | Adapted: test uses Ronin host-process names.                                                       |
+| `a6b3c2d68` | fix(web): banner actions wrap below the text in narrow panels (#43086)                                           | clean                                                                                              |
+| `7556bb6fe` | fix(web): the Checks filter narrows loaded pull requests right away (#44138)                                     | Adapted: removed a duplicate test import.                                                          |
+| `50464c16e` | fix(web): closing a split pane in the right panel activates its neighbour (#44358)                               | clean                                                                                              |
+| `2042b29c2` | perf(server): resource history buckets samples in a single pass (#44551)                                         | clean                                                                                              |
+| `13790f8b0` | fix(client-runtime): keep literal backslashes in relative POSIX project paths (#44576)                           | clean                                                                                              |
+| `7fc0e93ac` | fix(shared): do not assemble a fuzzy emoji match from two unrelated characters (#44596)                          | clean                                                                                              |
+| `a7acbf574` | fix(web): copying a table keeps its footer rows (#44731)                                                         | clean                                                                                              |
+| `9e9099e6b` | fix(server): a queued scheduled-task run no longer blocks snoozing its thread (#44827)                           | fuzzy context                                                                                      |
+| `e5168b099` | fix(client-runtime): keep distinct POSIX subfolders in separate repository-path groups (#44843)                  | fuzzy context                                                                                      |
+| `bf20a2ea4` | fix(server): preserve trailing history when Windows ConPTY starts a terminal (#45048)                            | Adapted: test uses Ronin's layer helper.                                                           |
+| `12f36ffc3` | fix(web): branch picker keeps its refs on screen while a search loads (#45343)                                   | Adapted: uses `target` fields; the browser test is dropped (no render harness).                    |
+| `6c66b44dc` | fix(server): file search no longer lists nested worktree files as .worktrees/x/./path (#45481)                   | Adapted: test moved to Ronin's nested-worktree case.                                               |
+| `c6186cf0d` | fix(web): Enter in custom model editor text inputs saves the edit (#45539)                                       | fuzzy context                                                                                      |
+| `7985efcbe` | fix(shared): thread titles no longer cut a flag emoji in half (#45574)                                           | Adapted: fitted to Ronin's simpler `truncate`.                                                     |
+| `0f85bc4fd` | fix(server): distinguish infinite SQLite values from SQL null in CLI output (#45735)                             | clean                                                                                              |
+| `38707d11d` | fix(server): find a renamed repository's own PR from its old remote URL (#45951)                                 | clean                                                                                              |
+| `1af3fc713` | fix(web): keep a host named local separate from localhost in browser history (#45915)                            | fuzzy context                                                                                      |
+| `59c38681c` | fix(web): keep the favicon of a host named local on its own origin after reload (#45916)                         | fuzzy context                                                                                      |
+| `d57649b83` | fix(web): files named like notes.constructor attach as files (#46171)                                            | fuzzy context                                                                                      |
+| `49f8de130` | fix(shared): recognize inline Windows file paths with consecutive spaces (#46241)                                | fuzzy context                                                                                      |
+| `fa44980f6` | fix(contracts): keep literal backslashes in POSIX clone names (#46257)                                           | clean                                                                                              |
+| `8216d720c` | fix(shared): decode escaped spaces in Markdown file links that contain a literal percent (#46262)                | clean                                                                                              |
+| `a213b7ecc` | fix(web): Enter selects the first matching ref in Diff panel base-ref picker (#46400)                            | fuzzy context                                                                                      |
+| `78743efca` | fix(web): file picker Enter opens the highlighted row (#46394)                                                   | fuzzy context                                                                                      |
+| `6cb0e70e8` | fix(web): pressing Escape to dismiss Cite no longer closes Find in Thread (#46482)                               | fuzzy context                                                                                      |
+| `347f551f1` | fix(web): Escape closes an open context menu before the layer beneath it (#46490)                                | fuzzy context                                                                                      |
+| `9b27e5a42` | fix(web): second Mod+T keeps right-panel Add menu shortcuts working (#46562)                                     | fuzzy context                                                                                      |
+| `3249d18d5` | fix(shared): preserve dot-segment IDs in assistant citations (#46749)                                            | clean                                                                                              |
+| `5aa4fb618` | fix(web): dismissing a focused toast with Escape no longer triggers lower layers (#46810)                        | fuzzy context                                                                                      |
+| `43061f46c` | fix(web): keep terminal selections of the same rows that hold different text (#46945)                            | fuzzy context                                                                                      |
+| `2b2bc0631` | fix(desktop): SnapShot setup ignores slash-dashed Niri include paths (#47117)                                    | fuzzy context                                                                                      |
+| `3f6d0dd3a` | fix(desktop): capture inline favicons with percent-encoded base64 (#47137)                                       | clean                                                                                              |
+| `4453c5a11` | fix(desktop): removing a SnapShot shortcut leaves compact Niri configs valid (#47134)                            | fuzzy context                                                                                      |
+| `b64cbc65f` | fix(web): clear favicon cache promise on IndexedDB error (#47005)                                                | clean                                                                                              |
+| `fa2ebe444` | fix(web): project icons in thread link chips no longer flash full size while loading (#47310)                    | clean                                                                                              |
+| `fcfe62c99` | fix(web): find Greek thread titles when a search prefix ends in sigma (#47415)                                   | fuzzy context                                                                                      |
+| `711fe93f3` | fix(web): Open VSX collection labels no longer split a grapheme cluster or emoji (#47632)                        | Adapted: added `truncateThemeName` to `vscodeThemeImport.ts`.                                      |
+| `3c2bd9290` | fix(client-runtime): completed git actions keep their result when the connection drops (#47705)                  | clean                                                                                              |
+| `917962892` | fix(oxlint): catch destructured process runtime reads (#47667)                                                   | Adapted: test expects Ronin's lint message.                                                        |
+| `8d845c322` | fix(oxlint): detect aliased Schema namespace imports (#47669)                                                    | fuzzy context                                                                                      |
+| `eb157fa9e` | fix(scripts): order prerelease identifiers by ASCII (#47654)                                                     | fuzzy context                                                                                      |
+| `12a3d99aa` | fix(cli): point Tailscale pairing at an IPv6-only dev web listener (#47506)                                      | clean                                                                                              |
+| `fb85642e7` | fix(contracts): keep the exact parent path in filesystem browse results (#47808)                                 | Adapted: added `NonBlankString` to base schemas; dropped the unsupported `pathMissing` test field. |
+| `18be0923e` | fix(web): Escape cancels a sidebar drag without leaving Pull Requests (#48036)                                   | Adapted: existing Escape test now sends `key`.                                                     |
+| `6b12843cb` | fix(web): Restore device defaults also resets font smoothing (#47970)                                            | Adapted: plain-text label instead of i18n.                                                         |
+| `058172e83` | fix(web): find French theme color labels with decomposed accents (#48292)                                        | fuzzy context                                                                                      |
+
+### Already in the tree (0)
+
+None.
+
+### Not ported after attempt (23)
+
+| SHA         | Exact upstream title                                                                             | Reason                                                                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `09385a33c` | fix(shared): usage page says "record was skipped" for one malformed record (#42974)              | Only a test for `usageFormatCopy.ts`, which Ronin lacks.                                                                          |
+| `147028a26` | fix(acp): optional boolean and choice questions can be skipped (#43380)                          | Ronin questions have no `required` flag, so the change does nothing here.                                                         |
+| `84bd99210` | fix(web): the PR author filter translates "merges loaded" (#43519)                               | Translation change; Ronin has no i18n.                                                                                            |
+| `36816d26b` | fix(server): finished subagent threads settle without waiting for their parent (#43558)          | Fuzzy apply put the SQL in Ronin's failed-run resume/snooze condition. Ronin's settlement query has a different shape.            |
+| `04770fe6c` | fix(web): custom snooze calendar follows the app language (#43792)                               | Needs the i18n provider, which Ronin lacks.                                                                                       |
+| `13a910f50` | fix(web): theme search cards count downloads in the UI language (#43890)                         | Translation change; Ronin has no i18n.                                                                                            |
+| `9e38b0fe7` | fix(web): review thread cards show "Outdated" in the UI language (#43938)                        | Translation change; Ronin has no i18n.                                                                                            |
+| `d00283405` | fix(web): keep the visible review remark in Fix handoffs (#44088)                                | Needs the code-fence-aware `readableBody`/`markdownHtmlComments` helpers. A simple strip would remove comments shown inside code. |
+| `8458f0078` | fix(server): metrics label Antigravity's default model as gemini (#44219)                        | Ronin has no `ANTIGRAVITY_DEFAULT_MODEL` alias; its default ID already contains `gemini`.                                         |
+| `c0f45b676` | fix(client-runtime): /reload-skills refreshes the composer skill menu (#31309)                   | Would add only an unused helper; the caller is absent.                                                                            |
+| `666013f6d` | fix(client-runtime): strip balanced link destinations from workflow summaries (#44730)           | Would only export a helper for the absent `workflows.ts`.                                                                         |
+| `a23a8291c` | fix(editors): Open in Kiro no longer passes ide to the Kiro IDE launcher on PATH (#45588)        | Only tests apply; the fix in `packages/shared/src/editor.ts` is absent.                                                           |
+| `7f3d4a9ac` | fix(gitcafe): resolve HTTPS remotes with escaped repository names (#45726)                       | GitCafe is not in Ronin and the needed remote resolver is absent.                                                                 |
+| `c9bfca6bc` | fix(tanstack-source): extract clone URLs from repo pages with an encoded owner marker (#46105)   | Only a test applies; the TanStack Source provider is absent.                                                                      |
+| `855cd2d2c` | fix(web): keep context menu open when leaving submenu onto parent menu (#46453)                  | Ronin menus are not focusable and do not close when focus leaves, so the fix does nothing.                                        |
+| `8dd95ca52` | fix(web): skip JPEG fill bytes and standalone markers when detecting Display P3 (#46507)         | Only a test applies; `imageCanvas.ts` is absent.                                                                                  |
+| `adf6562ce` | fix(ssh): disconnect no longer waits on a stopped server left as a zombie (#46533)               | Ronin's stop script does not define `managed_server_running`; the change would treat a running server as stopped.                 |
+| `70224ca53` | fix(web): pull request composer closes when command palette opens (#46712)                       | Needs the `open-popups` registry, which Ronin lacks.                                                                              |
+| `77d0753fd` | fix(web): keep composer completion out of inline code (#46750)                                   | Would add only an unused helper; the Tiptap editor is absent.                                                                     |
+| `29fc7fcb2` | fix(server): storage cleanup removes worktrees of bare-repository projects (#47403)              | Only a test applies; `worktreeRemoval.ts` is absent.                                                                              |
+| `ae203ef62` | fix(web): choice-only questions keep keyboard focus in the composer (#47768)                     | The choice-only flag and editor prop do not exist in Ronin's composer.                                                            |
+| `b1b4a01cf` | fix(server): device hub error diagnostics keep emoji whole at the 2,000-character limit (#48287) | Only a test applies; `DeviceHubOperations.ts` is absent.                                                                          |
+| `20a0e5f38` | fix(web): route chat shortcuts inside side chat popups to the side chat (#46927)                 | Only a one-word `export` is in Ronin; the real change is in `useChatShortcuts.ts`, which Ronin lacks.                             |
+
+### Verification
+
+No repo-wide checks, dev server, browser, live userdata writes, commit, push or PR.
+
+- `vp test run` on the **54** changed or sibling test files: **1,419 passed, 2 failed**. Both failures also occur on unmodified `HEAD` (checked with a temporary stash): `markdown-clipboard.test.ts` ("keeps fences when a checkbox-only task item…") and `vcsAction.test.ts` ("invalidates persisted refs after successful and failed stacked actions").
+- `vp test run apps/server/src/orchestration-v2/Orchestrator*.test.ts apps/server/src/cli`: **105 passed, 7 failed**. All 7 are config-loading tests in `apps/server/src/cli`, and the same 7 fail on unmodified `HEAD`.
+- `tsgo --noEmit` in `packages/contracts`, `packages/shared`, `packages/client-runtime`, `apps/server`, `apps/web` and `apps/desktop`: **0 errors**. `scripts`: 1 error (`resolve-previous-release-tag.test.ts`, `preview` channel), also on unmodified `HEAD`.
+- `vp lint --report-unused-disable-directives` exited 0 with advisory warnings; `vp fmt --check` passed on 102 changed files; `git diff --check` passed.
+- Fixes whose only upstream tests are browser tests were type-checked and read, not exercised. Windows, macOS, native CLIs and remote clients were not exercised.
+- Ledger: **2,506** = 113 + 136 + 31 + 930 + 1,210 + 0 + 63 + 23. Merge base remains `083fa4ab2`. Changes are uncommitted.

@@ -63,7 +63,8 @@ function deriveRepositoryRelativeProjectPath(
     return null;
   }
 
-  return normalizedProjectPath.slice(rootPrefix.length).replaceAll("\\", "/");
+  const relativePath = normalizedProjectPath.slice(rootPrefix.length);
+  return separator === "\\" ? relativePath.replaceAll("\\", "/") : relativePath;
 }
 
 export function derivePhysicalProjectKeyFromPath(environmentId: string, cwd: string): string {
